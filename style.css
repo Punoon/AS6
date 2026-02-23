@@ -1,0 +1,244 @@
+/* การตั้งค่าพื้นฐาน */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
+}
+
+body {
+    background-color: #0b0b0b;
+    color: #f5f5f5;
+    line-height: 1.6;
+}
+
+/* Header & Nav */
+header {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid #ff0000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #ff0000;
+    letter-spacing: 1px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff0000;
+}
+
+/* Banner Section */
+.banner {
+    width: 100%;
+    height: 500px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), #0b0b0b), 
+                url('https://i.pinimg.com/736x/36/7e/ec/367eec68cc904faf2cb2624e35ab3271.jpg') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.banner-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.banner-content p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    color: #ccc;
+}
+
+.btn-read {
+    background: #ff0000;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-read:hover {
+    background: #cc0000;
+    transform: scale(1.05);
+}
+
+/* Container & Grid Layout */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.heading {
+    margin-bottom: 40px;
+    font-size: 2rem;
+    border-left: 6px solid #ff0000;
+    padding-left: 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* Card Styles & Hover Effects */
+.card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ff0000;
+    padding: 2px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    z-index: 2;
+}
+
+.card-image {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.card:hover .card-image {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 20px;
+    background: linear-gradient(transparent, #1a1a1a);
+}
+
+.card-tag {
+    color: #ff0000;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.card-title {
+    margin-top: 5px;
+    font-size: 1.1rem;
+}
+
+/* --- ส่วนที่เพิ่มเติมสำหรับเนื้อเรื่องย่อ --- */
+
+.card-description {
+    font-size: 0.85rem;
+    color: #bbb;
+    margin-top: 10px;
+    
+    /* ซ่อนเนื้อหาเบื้องต้น */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.4s ease-in-out;
+}
+
+/* เมื่อเอาเมาส์ชี้ที่การ์ด ให้แสดงเนื้อเรื่องย่อ */
+.card:hover .card-description {
+    max-height: 100px; /* ปรับค่าได้ตามความยาวข้อความ */
+    opacity: 1;
+    margin-top: 15px;
+}
+
+/* เพิ่มความเนียนตอน Hover โดยปรับ Gradient ของ Content */
+.card-content {
+    padding: 20px;
+    background: #1a1a1a;
+    transition: background 0.3s;
+}
+
+.card:hover .card-content {
+    background: #252525; /* ปรับสีพื้นหลังให้สว่างขึ้นเล็กน้อยตอน Hover */
+}
+
+/* เพิ่มเติม: ทำให้ชื่อเรื่องเด่นขึ้นตอน Hover */
+.card:hover .card-title {
+    color: #ff0000;
+}
+
+/* Footer Section */
+footer {
+    background: #000;
+    padding: 60px 0 30px;
+    border-top: 1px solid #222;
+    text-align: center;
+}
+
+.social-links {
+    margin: 25px 0;
+}
+
+.social-links a {
+    color: #888;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #ff0000;
+}
+
+.plus-one {
+    display: inline-block;
+    padding: 8px 25px;
+    border: 2px solid #333;
+    border-radius: 50px;
+    font-weight: 600;
+    color: #ff0000;
+    margin-bottom: 30px;
+}
+
+.plus-one span {
+    font-size: 1.2rem;
+}
+
+.copyright {
+    color: #555;
+    font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .banner-content h1 { font-size: 2.5rem; }
+    .nav-links { display: none; } /* ซ่อนเมนูในมือถือเพื่อความเรียบง่าย */
+}
